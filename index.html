@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UTAS GFP GE-3 Speaking Examination Practice - 25 Cue Cards</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-color: #f1f5f9;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            color: #1e293b;
+        }
+        .cue-card-box {
+            background: #ffffff;
+            border: 2px solid #1e293b;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        .theme-badge {
+            background-color: #eff6ff;
+            color: #1d4ed8;
+            border: 1px solid #bfdbfe;
+        }
+        .vocab-chip {
+            background-color: #f8fafc;
+            border: 1px solid #cbd5e1;
+            color: #334155;
+            padding: 3px 10px;
+            border-radius: 9999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+        @keyframes pulse-border {
+            0%, 100% { border-color: #ef4444; }
+            50% { border-color: #fca5a5; }
+        }
+        .timer-urgent {
+            animation: pulse-border 1s infinite;
+            background-color: #fef2f2 !important;
+            color: #dc2626 !important;
+        }
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white; padding: 0; }
+            .cue-card-box { box-shadow: none; border: 2px solid #000; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between p-4 md:p-8">
+
+    <div class="max-w-4xl w-full mx-auto space-y-6">
+        
+        <!-- Header -->
+        <header class="bg-slate-900 text-white p-6 rounded-2xl shadow-lg border-b-4 border-amber-400">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-3">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-amber-400">University of Technology and Applied Sciences</span>
+                    <h1 class="text-xl md:text-2xl font-black tracking-tight mt-0.5">General Foundation Programme (GFP GE-3)</h1>
+                </div>
+                <span class="bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider self-start md:self-auto">
+                    Speaking Part 2 • 25 Cue Cards
+                </span>
+            </div>
+            <p class="text-xs md:text-sm text-slate-300 border-t border-slate-700 pt-3 leading-relaxed">
+                <strong class="text-white">Student Instructions:</strong> Preparation Time: <span class="text-amber-300 font-semibold">1 minute</span> (make notes below) | Speaking Time: <span class="text-emerald-300 font-semibold">1 to 2 minutes</span>. Answer all 3 bullet points, then explain the final key point.
+            </p>
+        </header>
+
+        <!-- Controls & Filter Bar -->
+        <div class="no-print bg-white p-4 rounded-xl shadow-sm border border-slate-200 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex flex-wrap items-center gap-2 w-full md:w-auto">
+                <select id="themeFilter" class="border border-slate-300 rounded-lg px-3 py-2 text-sm font-semibold text-slate-700 bg-slate-50 focus:ring-2 focus:ring-blue-500 outline-none w-full sm:w-auto">
+                    <option value="all">All Themes (25 Cards)</option>
+                    <option value="1">Theme 1: Shopping & Consumer Habits (1–5)</option>
+                    <option value="2">Theme 2: Places, Cities & Architecture (6–10)</option>
+                    <option value="3">Theme 3: Technology, Education & Skills (11–15)</option>
+                    <option value="4">Theme 4: Lifestyle, Health & Culture (16–20)</option>
+                    <option value="5">Theme 5: People, Memories & Future Goals (21–25)</option>
+                </select>
+
+                <select id="cardSelect" class="border border-slate-300 rounded-lg px-3 py-2 text-sm font-bold text-slate-900 bg-white focus:ring-2 focus:ring-blue-500 outline-none w-full sm:w-auto">
+                    <!-- Populated via JS -->
+                </select>
+            </div>
+
+            <div class="flex items-center gap-2 w-full md:w-auto justify-end">
+                <button id="randomBtn" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-4 py-2 rounded-lg text-sm shadow transition-all active:scale-95 flex items-center gap-1.5">
+                    <span>🎲</span> Random Card
+                </button>
+                <button onclick="window.print()" class="bg-slate-800 hover:bg-slate-900 text-white font-semibold px-4 py-2 rounded-lg text-sm shadow transition-all">
+                    Print Card
+                </button>
+            </div>
+        </div>
+
+        <!-- Exam Timers Bar -->
+        <div class="no-print grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Prep Timer -->
+            <div id="prepTimerBox" class="bg-white border-2 border-slate-200 p-4 rounded-xl flex items-center justify-between shadow-sm">
+                <div>
+                    <span class="text-[11px] font-black uppercase tracking-wider text-amber-600 block">Step 1: Preparation Time</span>
+                    <span id="prepDisplay" class="text-3xl font-black font-mono text-slate-900">01:00</span>
+                </div>
+                <div class="flex gap-2">
+                    <button id="startPrepBtn" class="bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold px-3.5 py-2 rounded-lg text-xs uppercase tracking-wider transition-colors">
+                        Start Prep
+                    </button>
+                    <button id="resetPrepBtn" class="bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold px-3 py-2 rounded-lg text-xs uppercase tracking-wider transition-colors">
+                        Reset
+                    </button>
+                </div>
+            </div>
+
+            <!-- Speak Timer -->
+            <div id="speakTimerBox" class="bg-white border-2 border-slate-200 p-4 rounded-xl flex items-center justify-between shadow-sm">
+                <div>
+                    <span class="text-[11px] font-black uppercase tracking-wider text-emerald-600 block">Step 2: Speaking Long Turn</span>
+                    <span id="speakDisplay" class="text-3xl font-black font-mono text-slate-900">02:00</span>
+                </div>
+                <div class="flex gap-2">
+                    <button id="startSpeakBtn" class="bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-bold px-3.5 py-2 rounded-lg text-xs uppercase tracking-wider transition-colors">
+                        Start Speak
+                    </button>
+                    <button id="resetSpeakBtn" class="bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold px-3 py-2 rounded-lg text-xs uppercase tracking-wider transition-colors">
+                        Reset
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MAIN CUE CARD DISPLAY -->
+        <main class="cue-card-box p-6 md:p-10 relative overflow-hidden">
+            <!-- Card Header -->
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-slate-100 pb-4 mb-6">
+                <span id="cardNumberBadge" class="bg-slate-900 text-white font-black px-4 py-1.5 rounded-lg text-sm tracking-wider uppercase">
+                    CUE CARD #1
+                </span>
+                <span id="cardThemeBadge" class="theme-badge font-bold px-3.5 py-1 rounded-full text-xs uppercase tracking-wide">
+                    Theme 1: Shopping & Consumer Habits
+                </span>
+            </div>
+
+            <!-- Prompt Title -->
+            <h2 id="cardPrompt" class="text-xl md:text-2xl font-extrabold text-slate-900 mb-5 leading-snug">
+                Describe a recent item you bought that you like.
+            </h2>
+
+            <!-- Bullet Points -->
+            <div class="bg-slate-50 border-l-4 border-blue-600 p-5 rounded-r-xl mb-6">
+                <p class="text-sm font-bold text-slate-700 uppercase tracking-wider mb-3">You should say:</p>
+                <ul id="cardBullets" class="space-y-2.5 text-slate-800 text-base font-medium list-disc list-inside">
+                    <!-- Bullets injected via JS -->
+                </ul>
+                <div class="mt-4 pt-3 border-t border-slate-200">
+                    <p id="cardFinalPoint" class="text-base font-bold text-blue-950">
+                        And explain why you are satisfied with this purchase.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Level Scaffolding (A2-B1) -->
+            <div class="border border-slate-200 rounded-xl p-4 bg-blue-50/40">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-black uppercase tracking-wider text-blue-900">Useful Vocabulary & Speaking Frames (A2–B1 Scaffolding)</span>
+                    <button id="toggleScaffoldingBtn" class="no-print text-xs font-bold text-blue-600 hover:underline">Hide Hints</button>
+                </div>
+                <div id="scaffoldingContent" class="space-y-3">
+                    <div id="vocabList" class="flex flex-wrap gap-1.5">
+                        <!-- Vocab chips injected via JS -->
+                    </div>
+                    <p id="speakingFrame" class="text-xs md:text-sm text-slate-700 italic bg-white p-3 rounded-lg border border-blue-100">
+                        <!-- Frame injected via JS -->
+                    </p>
+                </div>
+            </div>
+
+            <!-- Navigation Footer inside Card -->
+            <div class="no-print flex items-center justify-between mt-8 pt-4 border-t border-slate-100">
+                <button id="prevBtn" class="flex items-center gap-1.5 text-sm font-bold text-slate-600 hover:text-slate-900 px-4 py-2 rounded-lg hover:bg-slate-100 transition-colors">
+                    &larr; Previous Card
+                </button>
+                <span id="cardCounter" class="text-xs font-bold text-slate-400 uppercase tracking-widest">1 of 25</span>
+                <button id="nextBtn" class="flex items-center gap-1.5 text-sm font-bold text-blue-700 hover:text-blue-900 px-4 py-2 rounded-lg hover:bg-blue-50 transition-colors">
+                    Next Card &rarr;
+                </button>
+            </div>
+        </main>
+
+        <!-- 1-Minute Preparation Notes Scratchpad -->
+        <section class="no-print bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+                <label for="prepNotes" class="text-xs font-black uppercase tracking-wider text-slate-700">
+                    📝 1-Minute Preparation Scratchpad (Write keywords & brief notes)
+                </label>
+                <button id="clearNotesBtn" class="text-xs text-slate-400 hover:text-red-600 font-semibold">Clear Notes</button>
+            </div>
+            <textarea id="prepNotes" rows="3" placeholder="Write quick keywords for Bullet 1, Bullet 2, Bullet 3, and the final explanation..." class="w-full border border-slate-300 rounded-lg p-3 text-sm text-slate-800 focus:ring-2 focus:ring-blue-400 outline-none"></textarea>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="max-w-4xl w-full mx-auto mt-8 py-4 text-center border-t border-slate-200">
+        <p class="text-xs font-bold text-slate-500 uppercase tracking-widest">
+            Prepared by: Muhammad Shahzad_UTAS_Ibra
+        </p>
+    </footer>
+
+    <script>
+        const cueCards = [
+            // Theme 1
+            {
+                id: 1,
+                themeId: "1",
+                theme: "Theme 1: Shopping & Consumer Habits",
+                prompt: "Describe a recent item you bought that you like.",
+                bullets: [
+                    "What the item is and when you bought it",
+                    "Where you bought it (e.g., in a mall, local souq, or online)",
+                    "What you use this item for"
+                ],
+                finalPoint: "And explain why you are satisfied with this purchase.",
+                vocab: ["reasonable price", "high quality", "daily use", "good value for money", "durable", "discount"],
+                frame: "\"I would like to talk about a [item] that I bought [when] from [place]. I mainly use it for... Overall, I am very satisfied with this purchase because...\""
+            },
+            {
+                id: 2,
+                themeId: "1",
+                theme: "Theme 1: Shopping & Consumer Habits",
+                prompt: "Describe a place where you enjoy going shopping.",
+                bullets: [
+                    "Where this shopping place is located",
+                    "What kinds of products or goods are sold there",
+                    "How often you go there and who you go with"
+                ],
+                finalPoint: "And explain why you prefer this place over other shopping locations.",
+                vocab: ["convenient location", "wide variety", "modern mall", "traditional souq", "friendly atmosphere", "affordable"],
+                frame: "\"One of my favorite places to go shopping is [name of place], which is located in... They sell a wide variety of... I prefer this place over others because...\""
+            },
+            {
+                id: 3,
+                themeId: "1",
+                theme: "Theme 1: Shopping & Consumer Habits",
+                prompt: "Describe a special gift you received from someone.",
+                bullets: [
+                    "What the gift was and who gave it to you",
+                    "On what occasion you received it (e.g., birthday, graduation, Eid)",
+                    "What the gift looks like"
+                ],
+                finalPoint: "And explain why this gift is meaningful or special to you.",
+                vocab: ["thoughtful", "memorable occasion", "wrapped nicely", "sentimental value", "surprised", "generous"],
+                frame: "\"A very special gift I received was a [gift] from my [person] on the occasion of... It looks... This gift is deeply meaningful to me because...\""
+            },
+            {
+                id: 4,
+                themeId: "1",
+                theme: "Theme 1: Shopping & Consumer Habits",
+                prompt: "Describe an advertisement or commercial you remembered.",
+                bullets: [
+                    "Where you saw or heard it (TV, social media, roadside billboard)",
+                    "What product or service was being advertised",
+                    "What happened in the advertisement"
+                ],
+                finalPoint: "And explain why this advertisement made a strong impression on you.",
+                vocab: ["catchy slogan", "eye-catching", "persuasive", "social media platform", "creative", "brand awareness"],
+                frame: "\"I clearly remember an advertisement I saw on [platform] for [product]. In the ad... It made a strong impression on me because...\""
+            },
+            {
+                id: 5,
+                themeId: "1",
+                theme: "Theme 1: Shopping & Consumer Habits",
+                prompt: "Describe an online shopping experience you had.",
+                bullets: [
+                    "What app or website you used",
+                    "What product you ordered",
+                    "How long the delivery took and how the payment was made"
+                ],
+                finalPoint: "And explain whether you would recommend online shopping for this item.",
+                vocab: ["e-commerce app", "cash on delivery", "fast shipping", "customer reviews", "convenient", "secure payment"],
+                frame: "\"Recently, I ordered a [product] using the [app/website]. The delivery took [time] and I paid by... I would definitely recommend buying this online because...\""
+            },
+            // Theme 2
+            {
+                id: 6,
+                themeId: "2",
+                theme: "Theme 2: Places, Cities & Architecture",
+                prompt: "Describe a city or town you would like to visit in the future.",
+                bullets: [
+                    "Where this city is located",
+                    "What famous sights, places, or landmarks it has",
+                    "What activities you would like to do there"
+                ],
+                finalPoint: "And explain why you chose this particular city to visit.",
+                vocab: ["tourist destination", "famous landmarks", "rich culture", "sightseeing", "local cuisine", "bucket list"],
+                frame: "\"In the future, I would love to visit [city], which is located in... It is famous for... While I am there, I hope to... I chose this city because...\""
+            },
+            {
+                id: 7,
+                themeId: "2",
+                theme: "Theme 2: Places, Cities & Architecture",
+                prompt: "Describe an interesting or well-designed building in your country.",
+                bullets: [
+                    "Where the building is located and what it is used for",
+                    "What it looks like from the outside and inside",
+                    "Who built it or when it was constructed (if you know)"
+                ],
+                finalPoint: "And explain why you think this building is impressive or well-designed.",
+                vocab: ["modern architecture", "traditional design", "spacious interior", "landmark", "impressive structure", "cultural heritage"],
+                frame: "\"An impressive building in my country is [name], located in... From the outside, it looks... I think it is very well-designed because...\""
+            },
+            {
+                id: 8,
+                themeId: "2",
+                theme: "Theme 2: Places, Cities & Architecture",
+                prompt: "Describe a park or open outdoor space you enjoy visiting.",
+                bullets: [
+                    "Where this park or outdoor space is",
+                    "What facilities or features it has (e.g., trees, walking track, play area)",
+                    "How often you go there and what you do there"
+                ],
+                finalPoint: "And explain why this place helps you relax or feel good.",
+                vocab: ["fresh air", "greenery", "walking track", "peaceful environment", "unwind", "family-friendly"],
+                frame: "\"A park I really enjoy visiting is [name], which is situated near... It has great facilities such as... Going there helps me relax because...\""
+            },
+            {
+                id: 9,
+                themeId: "2",
+                theme: "Theme 2: Places, Cities & Architecture",
+                prompt: "Describe a memorable trip or journey you took with family or friends.",
+                bullets: [
+                    "Where you went and who traveled with you",
+                    "How you traveled there (by car, bus, airplane)",
+                    "What interesting things you did during the trip"
+                ],
+                finalPoint: "And explain why this trip was memorable to you.",
+                vocab: ["road trip", "scenic views", "quality time", "unforgettable", "explored", "took photographs"],
+                frame: "\"One of my most memorable trips was when I traveled to [place] with... We went by [transport] and during the trip we... It was unforgettable because...\""
+            },
+            {
+                id: 10,
+                themeId: "2",
+                theme: "Theme 2: Places, Cities & Architecture",
+                prompt: "Describe a place in your country that you would recommend to tourists.",
+                bullets: [
+                    "Where the place is located",
+                    "What tourists can see and do there",
+                    "What the best season or time of year is to visit"
+                ],
+                finalPoint: "And explain why you think tourists would enjoy visiting this place.",
+                vocab: ["must-visit", "mild weather", "hospitality", "natural beauty", "historical sites", "breathtaking"],
+                frame: "\"If tourists visit my country, I strongly recommend going to [place] in... The best time to visit is during... Tourists would love it because...\""
+            },
+            // Theme 3
+            {
+                id: 11,
+                themeId: "3",
+                theme: "Theme 3: Technology, Education & Skills",
+                prompt: "Describe a mobile app or technology tool you use regularly.",
+                bullets: [
+                    "What the app or tool is and what it does",
+                    "How you learned about it",
+                    "How often you use it in your daily life or studies"
+                ],
+                finalPoint: "And explain how this app or tool makes your life or studies easier.",
+                vocab: ["user-friendly", "time-saving", "organize tasks", "essential tool", "productive", "on a daily basis"],
+                frame: "\"A technology tool I use almost every day is [app/tool]. It allows users to... I first heard about it from... It makes my studies much easier because...\""
+            },
+            {
+                id: 12,
+                themeId: "3",
+                theme: "Theme 3: Technology, Education & Skills",
+                prompt: "Describe a new skill or topic you learned recently.",
+                bullets: [
+                    "What the skill or topic was",
+                    "Where and how you learned it (e.g., in class, online video, from a friend)",
+                    "How easy or difficult it was to learn"
+                ],
+                finalPoint: "And explain how this skill will be useful to you in the future.",
+                vocab: ["practical skill", "step-by-step", "challenging at first", "practice regularly", "self-improvement", "career prospects"],
+                frame: "\"Recently, I learned how to [skill] through [method]. At first, it was a bit challenging, but... This skill will be very useful in the future because...\""
+            },
+            {
+                id: 13,
+                themeId: "3",
+                theme: "Theme 3: Technology, Education & Skills",
+                prompt: "Describe an interesting presentation or lecture you attended.",
+                bullets: [
+                    "Who gave the presentation or lecture",
+                    "What the topic was about",
+                    "Where it took place (e.g., classroom, auditorium, online)"
+                ],
+                finalPoint: "And explain why you found the presentation interesting or informative.",
+                vocab: ["engaging speaker", "visual aids", "informative", "real-life examples", "audience participation", "gained insight"],
+                frame: "\"I recently attended a fascinating lecture given by [speaker] about [topic] in... I found it very informative because...\""
+            },
+            {
+                id: 14,
+                themeId: "3",
+                theme: "Theme 3: Technology, Education & Skills",
+                prompt: "Describe a group project or team assignment you completed.",
+                bullets: [
+                    "What the project was about and who your team members were",
+                    "What your specific responsibility or task was",
+                    "How your group worked together to finish it"
+                ],
+                finalPoint: "And explain what you learned from working in a team.",
+                vocab: ["teamwork", "divide tasks", "cooperation", "meet the deadline", "communication skills", "shared responsibility"],
+                frame: "\"Last semester, I completed a group project about [topic] with [number] classmates. My main responsibility was to... From this experience, I learned that...\""
+            },
+            {
+                id: 15,
+                themeId: "3",
+                theme: "Theme 3: Technology, Education & Skills",
+                prompt: "Describe a teacher or lecturer who inspired you.",
+                bullets: [
+                    "Who the teacher was and what subject they taught",
+                    "When and where they taught you",
+                    "What teaching style or methods they used"
+                ],
+                finalPoint: "And explain why this teacher made a positive impact on you.",
+                vocab: ["encouraging", "patient", "interactive methods", "motivate students", "role model", "boosted my confidence"],
+                frame: "\"A teacher who truly inspired me was [name], who taught me [subject] at... Their teaching style was very... They had a positive impact on me because...\""
+            },
+            // Theme 4
+            {
+                id: 16,
+                themeId: "4",
+                theme: "Theme 4: Lifestyle, Health & Culture",
+                prompt: "Describe a healthy habit or daily routine you follow.",
+                bullets: [
+                    "What the habit or routine is",
+                    "When and how often you do it",
+                    "How long you have been following this habit"
+                ],
+                finalPoint: "And explain how this habit improves your health or daily life.",
+                vocab: ["stay active", "energetic", "consistent", "mental focus", "balanced lifestyle", "well-being"],
+                frame: "\"A healthy habit I follow regularly is [habit]. I usually do this [when/frequency], and I have been doing it for... It improves my daily life because...\""
+            },
+            {
+                id: 17,
+                themeId: "4",
+                theme: "Theme 4: Lifestyle, Health & Culture",
+                prompt: "Describe a traditional dish or special food from your country.",
+                bullets: [
+                    "What the dish is called and what ingredients are in it",
+                    "On what occasions or times it is usually eaten",
+                    "How it is prepared or served"
+                ],
+                finalPoint: "And explain why this food is popular and special in your culture.",
+                vocab: ["traditional recipe", "rich spices", "served hot", "family gatherings", "delicious flavor", "cultural symbol"],
+                frame: "\"A famous traditional dish from my country is [name]. Its main ingredients include... It is usually served during... This dish is special in our culture because...\""
+            },
+            {
+                id: 18,
+                themeId: "4",
+                theme: "Theme 4: Lifestyle, Health & Culture",
+                prompt: "Describe a hobby or free-time activity you enjoy.",
+                bullets: [
+                    "What the hobby is and how you started it",
+                    "Where and when you usually do it",
+                    "What equipment or materials you need for it"
+                ],
+                finalPoint: "And explain why you enjoy spending your free time on this hobby.",
+                vocab: ["spare time", "relieve stress", "creative outlet", "passionate about", "equipment", "enjoyable"],
+                frame: "\"In my free time, I really enjoy [hobby]. I started doing it when... All I need for this activity is... I love spending time on it because...\""
+            },
+            {
+                id: 19,
+                themeId: "4",
+                theme: "Theme 4: Lifestyle, Health & Culture",
+                prompt: "Describe a cultural festival or national celebration you enjoyed.",
+                bullets: [
+                    "What festival or celebration it was",
+                    "Where it took place and who you celebrated with",
+                    "What special events, clothes, or foods were part of it"
+                ],
+                finalPoint: "And explain why this festival is important to your community or country.",
+                vocab: ["national pride", "traditional attire", "festive atmosphere", "celebrate together", "fireworks", "unity"],
+                frame: "\"A celebration I always enjoy is [festival/event]. I usually celebrate it with... During this time, people wear... It is important to our country because...\""
+            },
+            {
+                id: 20,
+                themeId: "4",
+                theme: "Theme 4: Lifestyle, Health & Culture",
+                prompt: "Describe a sport or game you like to play or watch.",
+                bullets: [
+                    "What sport or game it is",
+                    "Where it is played and how many players are involved",
+                    "How often you play or watch it"
+                ],
+                finalPoint: "And explain why you find this sport or game exciting.",
+                vocab: ["team sport", "competitive", "fast-paced", "stadium", "physical fitness", "thrilling"],
+                frame: "\"A sport I find really exciting is [sport]. It is played on a [pitch/court] with [number] players. I watch or play it... It is exciting because...\""
+            },
+            // Theme 5
+            {
+                id: 21,
+                themeId: "5",
+                theme: "Theme 5: People, Memories & Future Goals",
+                prompt: "Describe a person in your family or community whom you admire.",
+                bullets: [
+                    "Who this person is and how you know them",
+                    "What qualities or personality traits they have",
+                    "What they have done or achieved"
+                ],
+                finalPoint: "And explain why you admire and respect this person.",
+                vocab: ["hardworking", "generous", "wise advice", "dedicated", "look up to", "inspiring"],
+                frame: "\"Someone I deeply admire is my [person]. They are very [qualities] and have achieved... I truly respect them because...\""
+            },
+            {
+                id: 22,
+                themeId: "5",
+                theme: "Theme 5: People, Memories & Future Goals",
+                prompt: "Describe an important decision you made in your life.",
+                bullets: [
+                    "What the decision was about",
+                    "When you made it and who helped you decide",
+                    "Why it was a difficult or important choice"
+                ],
+                finalPoint: "And explain how this decision affected your studies or daily life.",
+                vocab: ["turning point", "weigh the options", "supportive family", "major choice", "positive outcome", "future path"],
+                frame: "\"An important decision I made was choosing to [decision] when I was... My [person] helped me decide. This choice positively affected my life because...\""
+            },
+            {
+                id: 23,
+                themeId: "5",
+                theme: "Theme 5: People, Memories & Future Goals",
+                prompt: "Describe a job or career field you want to work in after graduating.",
+                bullets: [
+                    "What job or profession it is",
+                    "What main tasks or duties are involved in this job",
+                    "What qualifications or skills you need for it"
+                ],
+                finalPoint: "And explain why you are interested in pursuing this career.",
+                vocab: ["dream career", "responsibilities", "university degree", "problem-solving", "contribute to society", "ambitious"],
+                frame: "\"After I graduate from university, I hope to work as a [job]. In this role, the main duties include... To succeed, I need... I am interested in this career because...\""
+            },
+            {
+                id: 24,
+                themeId: "5",
+                theme: "Theme 5: People, Memories & Future Goals",
+                prompt: "Describe a happy childhood memory from your school days.",
+                bullets: [
+                    "What happened and where it took place",
+                    "Who was with you during this event",
+                    "How old you were at that time"
+                ],
+                finalPoint: "And explain why this memory makes you feel happy when you remember it.",
+                vocab: ["fond memory", "primary school", "classmates", "unforgettable day", "laughter", "nostalgic"],
+                frame: "\"One of my happiest childhood memories happened when I was [age] years old at [place]. I was with... Whenever I think about it, I feel happy because...\""
+            },
+            {
+                id: 25,
+                themeId: "5",
+                theme: "Theme 5: People, Memories & Future Goals",
+                prompt: "Describe a challenge or difficulty you faced and overcame.",
+                bullets: [
+                    "What the challenge or difficulty was",
+                    "When it happened and how you felt at first",
+                    "What steps you took to solve or overcome it"
+                ],
+                finalPoint: "And explain what lesson you learned from dealing with this challenge.",
+                vocab: ["overcome an obstacle", "nervous at first", "stay determined", "step by step", "valuable lesson", "self-confidence"],
+                frame: "\"A challenge I faced was [challenge], which happened [when]. At first, I felt... To overcome it, I... From this experience, I learned that...\""
+            }
+        ];
+
+        let filteredCards = [...cueCards];
+        let currentIndex = 0;
+
+        // DOM Elements
+        const themeFilter = document.getElementById('themeFilter');
+        const cardSelect = document.getElementById('cardSelect');
+        const randomBtn = document.getElementById('randomBtn');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const cardNumberBadge = document.getElementById('cardNumberBadge');
+        const cardThemeBadge = document.getElementById('cardThemeBadge');
+        const cardPrompt = document.getElementById('cardPrompt');
+        const cardBullets = document.getElementById('cardBullets');
+        const cardFinalPoint = document.getElementById('cardFinalPoint');
+        const vocabList = document.getElementById('vocabList');
+        const speakingFrame = document.getElementById('speakingFrame');
+        const cardCounter = document.getElementById('cardCounter');
+        const toggleScaffoldingBtn = document.getElementById('toggleScaffoldingBtn');
+        const scaffoldingContent = document.getElementById('scaffoldingContent');
+        const clearNotesBtn = document.getElementById('clearNotesBtn');
+        const prepNotes = document.getElementById('prepNotes');
+
+        // Audio Beep Synthesizer (No external URLs needed)
+        function playBeep(freq = 520, duration = 0.3) {
+            try {
+                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+                oscillator.type = 'sine';
+                oscillator.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                gainNode.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+                oscillator.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+                oscillator.start();
+                oscillator.stop(audioCtx.currentTime + duration);
+            } catch (e) {}
+        }
+
+        function populateDropdown() {
+            cardSelect.innerHTML = '';
+            filteredCards.forEach((card, idx) => {
+                const opt = document.createElement('option');
+                opt.value = idx;
+                opt.textContent = `Card #${card.id}: ${card.prompt.substring(0, 42)}${card.prompt.length > 42 ? '...' : ''}`;
+                cardSelect.appendChild(opt);
+            });
+        }
+
+        function renderCard(index) {
+            if (filteredCards.length === 0) return;
+            currentIndex = index;
+            const card = filteredCards[currentIndex];
+
+            cardSelect.value = currentIndex;
+            cardNumberBadge.textContent = `CUE CARD #${card.id}`;
+            cardThemeBadge.textContent = card.theme;
+            cardPrompt.textContent = card.prompt;
+
+            cardBullets.innerHTML = '';
+            card.bullets.forEach(b => {
+                const li = document.createElement('li');
+                li.textContent = b;
+                cardBullets.appendChild(li);
+            });
+
+            cardFinalPoint.textContent = card.finalPoint;
+
+            vocabList.innerHTML = '';
+            card.vocab.forEach(v => {
+                const span = document.createElement('span');
+                span.className = 'vocab-chip';
+                span.textContent = v;
+                vocabList.appendChild(span);
+            });
+
+            speakingFrame.textContent = card.frame;
+            cardCounter.textContent = `${currentIndex + 1} of ${filteredCards.length}`;
+
+            prevBtn.disabled = currentIndex === 0;
+            prevBtn.classList.toggle('opacity-40', currentIndex === 0);
+            nextBtn.disabled = currentIndex === filteredCards.length - 1;
+            nextBtn.classList.toggle('opacity-40', currentIndex === filteredCards.length - 1);
+        }
+
+        themeFilter.addEventListener('change', () => {
+            const val = themeFilter.value;
+            filteredCards = val === 'all' ? [...cueCards] : cueCards.filter(c => c.themeId === val);
+            populateDropdown();
+            renderCard(0);
+        });
+
+        cardSelect.addEventListener('change', () => {
+            renderCard(parseInt(cardSelect.value, 10));
+        });
+
+        prevBtn.addEventListener('click', () => {
+            if (currentIndex > 0) renderCard(currentIndex - 1);
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if (currentIndex < filteredCards.length - 1) renderCard(currentIndex + 1);
+        });
+
+        randomBtn.addEventListener('click', () => {
+            if (filteredCards.length <= 1) return;
+            let rand;
+            do {
+                rand = Math.floor(Math.random() * filteredCards.length);
+            } while (rand === currentIndex);
+            renderCard(rand);
+            resetPrepTimer();
+            resetSpeakTimer();
+            prepNotes.value = '';
+        });
+
+        toggleScaffoldingBtn.addEventListener('click', () => {
+            const isHidden = scaffoldingContent.classList.toggle('hidden');
+            toggleScaffoldingBtn.textContent = isHidden ? 'Show Hints' : 'Hide Hints';
+        });
+
+        clearNotesBtn.addEventListener('click', () => {
+            prepNotes.value = '';
+        });
+
+        // Timers Logic
+        let prepSeconds = 60;
+        let prepInterval = null;
+        const prepDisplay = document.getElementById('prepDisplay');
+        const prepTimerBox = document.getElementById('prepTimerBox');
+        const startPrepBtn = document.getElementById('startPrepBtn');
+        const resetPrepBtn = document.getElementById('resetPrepBtn');
+
+        function formatTime(sec) {
+            const m = Math.floor(sec / 60).toString().padStart(2, '0');
+            const s = (sec % 60).toString().padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        function resetPrepTimer() {
+            clearInterval(prepInterval);
+            prepInterval = null;
+            prepSeconds = 60;
+            prepDisplay.textContent = formatTime(prepSeconds);
+            prepTimerBox.classList.remove('timer-urgent');
+            startPrepBtn.textContent = 'Start Prep';
+        }
+
+        startPrepBtn.addEventListener('click', () => {
+            if (prepInterval) {
+                clearInterval(prepInterval);
+                prepInterval = null;
+                startPrepBtn.textContent = 'Resume';
+            } else {
+                startPrepBtn.textContent = 'Pause';
+                prepInterval = setInterval(() => {
+                    prepSeconds--;
+                    prepDisplay.textContent = formatTime(prepSeconds);
+                    if (prepSeconds <= 10 && prepSeconds > 0) {
+                        prepTimerBox.classList.add('timer-urgent');
+                    }
+                    if (prepSeconds <= 0) {
+                        clearInterval(prepInterval);
+                        prepInterval = null;
+                        startPrepBtn.textContent = 'Time Up';
+                        playBeep(660, 0.5);
+                    }
+                }, 1000);
+            }
+        });
+
+        resetPrepBtn.addEventListener('click', resetPrepTimer);
+
+        let speakSeconds = 120;
+        let speakInterval = null;
+        const speakDisplay = document.getElementById('speakDisplay');
+        const speakTimerBox = document.getElementById('speakTimerBox');
+        const startSpeakBtn = document.getElementById('startSpeakBtn');
+        const resetSpeakBtn = document.getElementById('resetSpeakBtn');
+
+        function resetSpeakTimer() {
+            clearInterval(speakInterval);
+            speakInterval = null;
+            speakSeconds = 120;
+            speakDisplay.textContent = formatTime(speakSeconds);
+            speakTimerBox.classList.remove('timer-urgent');
+            startSpeakBtn.textContent = 'Start Speak';
+        }
+
+        startSpeakBtn.addEventListener('click', () => {
+            if (speakInterval) {
+                clearInterval(speakInterval);
+                speakInterval = null;
+                startSpeakBtn.textContent = 'Resume';
+            } else {
+                startSpeakBtn.textContent = 'Pause';
+                speakInterval = setInterval(() => {
+                    speakSeconds--;
+                    speakDisplay.textContent = formatTime(speakSeconds);
+                    if (speakSeconds <= 15 && speakSeconds > 0) {
+                        speakTimerBox.classList.add('timer-urgent');
+                    }
+                    if (speakSeconds <= 0) {
+                        clearInterval(speakInterval);
+                        speakInterval = null;
+                        startSpeakBtn.textContent = 'Time Up';
+                        playBeep(440, 0.6);
+                    }
+                }, 1000);
+            }
+        });
+
+        resetSpeakBtn.addEventListener('click', resetSpeakTimer);
+
+        // Initialize
+        populateDropdown();
+        renderCard(0);
+    </script>
+</body>
+</html>
